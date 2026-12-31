@@ -1,0 +1,21 @@
+name: math-trainer
+services:
+  web:
+    build:
+      context: .
+      args:
+        # 国内下载慢时用的镜像；不需要可以删掉这一行
+        PIP_INDEX: ${PIP_INDEX:-https://mirrors.cloud.tencent.com/pypi/simple}
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - path: ../.env
+        required: false
+      - path: .env          # 云服务器上用这个：DEEPSEEK_API_KEY、ACCESS_CODE、PORT
+        required: false
+    volumes:
+      - ./data:/data
+    init: true
+    logging:
+      options: { max-size: 10m, max-file: "3" }
+    restart: unless-stopped
